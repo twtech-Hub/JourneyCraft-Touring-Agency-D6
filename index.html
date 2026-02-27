@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JourneyCraft | Unconventional Travel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        sand: '#fdfbf7',
+                        clay: '#c46a48',
+                        forest: '#1e3f32',
+                        leaf: '#2c5c48',
+                        sun: '#eab308'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Minimal custom CSS just for hiding scrollbars in horizontal scroll sections */
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        body { background-color: #fdfbf7; color: #1e3f32; }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen relative overflow-x-hidden">
+
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 md:top-0 md:bottom-0 md:h-screen w-[90%] md:w-24 bg-forest text-sand z-50 rounded-full md:rounded-none md:rounded-r-3xl flex md:flex-col items-center justify-between py-4 px-6 md:px-0 md:py-10 shadow-2xl transition-all duration-300">
+        <a href="index.html" class="font-black text-xl md:text-2xl tracking-tighter hidden md:block rotate-180" style="writing-mode: vertical-rl;">JOURNEY</a>
+        <a href="index.html" class="md:hidden font-black text-xl text-sun"><i class="ph-fill ph-paper-plane-tilt"></i></a>
+        
+        <div class="flex md:flex-col gap-6 md:gap-10 text-2xl">
+            <a href="index.html" class="hover:text-sun transition-colors text-sun group relative">
+                <i class="ph ph-house"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Home</span>
+            </a>
+            <a href="destinations.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-map-trifold"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Destinations</span>
+            </a>
+            <a href="packages.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-suitcase"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Packages</span>
+            </a>
+            <a href="visa-processing.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-passport"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Visa Info</span>
+            </a>
+            <a href="contact.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-phone-call"></i>
+                <span class="absolute bottom-10 md:left-14 md:top-1/2 md:-translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Contact</span>
+            </a>
+        </div>
+
+        <button class="w-10 h-10 bg-sun text-forest rounded-full flex items-center justify-center font-bold hover:scale-110 transition-transform">
+            <i class="ph-fill ph-magnifying-glass"></i>
+        </button>
+    </nav>
+
+    <main class="flex-1 md:ml-24 pb-24 md:pb-0">
+
+        <header class="min-h-[80vh] flex flex-col justify-center px-6 md:px-16 lg:px-24 pt-10 md:pt-0 relative">
+            <div class="max-w-4xl z-10">
+                <p class="text-clay font-bold text-lg mb-4 tracking-widest uppercase">Assalamu Alaikum</p>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[1.1] text-forest mb-8">
+                    Don't just travel. <br>
+                    <span class="text-clay italic font-serif">Feel the journey.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl">
+                    From the serenity of Sylhet to the holy paths of Makkah, we craft stories, not itineraries. Where is your heart pulling you today?
+                </p>
+            </div>
+            <div class="absolute right-0 top-0 w-2/3 h-full bg-leaf rounded-bl-[100px] -z-10 overflow-hidden opacity-10 md:opacity-100 md:bg-transparent">
+                <img src="https://images.unsplash.com/photo-1600010902890-50280eb4b7fc?q=80&w=1000" class="w-full h-full object-cover rounded-bl-[100px] shadow-2xl hidden md:block" alt="Cox's Bazar Beach">
+            </div>
+        </header>
+
+        <section class="px-6 md:px-16 lg:px-24 py-16 bg-white rounded-t-[50px] relative z-20 -mt-10 shadow-xl">
+            <h2 class="text-3xl font-bold mb-8">I am in the mood for...</h2>
+            <div class="flex flex-wrap gap-4 mb-10" id="mood-buttons">
+                <button onclick="filterMood('peace')" class="px-6 py-3 rounded-full border-2 border-forest text-forest hover:bg-forest hover:text-sand transition-all active-mood">Peace & Quiet</button>
+                <button onclick="filterMood('adventure')" class="px-6 py-3 rounded-full border-2 border-forest text-forest hover:bg-forest hover:text-sand transition-all">Adventure</button>
+                <button onclick="filterMood('family')" class="px-6 py-3 rounded-full border-2 border-forest text-forest hover:bg-forest hover:text-sand transition-all">Family Time</button>
+                <button onclick="filterMood('spiritual')" class="px-6 py-3 rounded-full border-2 border-forest text-forest hover:bg-forest hover:text-sand transition-all">Spiritual</button>
+            </div>
+
+            <div id="mood-result" class="bg-sand p-8 rounded-3xl border border-gray-200 flex flex-col md:flex-row items-center gap-8 transition-opacity duration-500">
+                <img id="mood-img" src="https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?q=80&w=500" class="w-full md:w-1/3 h-48 object-cover rounded-2xl" alt="Sajek Valley">
+                <div>
+                    <span id="mood-tag" class="text-sm font-bold text-clay uppercase tracking-widest">Recommended for Peace</span>
+                    <h3 id="mood-title" class="text-4xl font-bold mt-2 mb-4">Sajek Valley Retreat</h3>
+                    <p id="mood-desc" class="text-gray-600 mb-6">Escape above the clouds. A 3-day serene getaway perfect for disconnecting from the Dhaka traffic.</p>
+                    <a href="packages.html" class="inline-flex items-center gap-2 bg-clay text-sand px-6 py-3 rounded-full font-bold hover:bg-orange-800 transition-colors">
+                        View Details <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-sun py-4 overflow-hidden flex whitespace-nowrap border-y-4 border-forest">
+            <div class="animate-[marquee_20s_linear_infinite] flex gap-10 text-forest font-black uppercase tracking-widest text-xl">
+                <span>🔥 Flash Sale: 20% off Dubai Visa</span>
+                <span>•</span>
+                <span>🌙 Pre-book Umrah Packages for Ramadan</span>
+                <span>•</span>
+                <span>✈️ Direct Flights to Maldives Now Available</span>
+                <span>•</span>
+                <span>🏔️ Nepal Group Tour - Last 3 Seats!</span>
+                <span>•</span>
+            </div>
+            <div class="animate-[marquee_20s_linear_infinite] flex gap-10 text-forest font-black uppercase tracking-widest text-xl ml-10">
+                <span>🔥 Flash Sale: 20% off Dubai Visa</span>
+                <span>•</span>
+                <span>🌙 Pre-book Umrah Packages for Ramadan</span>
+                <span>•</span>
+                <span>✈️ Direct Flights to Maldives Now Available</span>
+                <span>•</span>
+                <span>🏔️ Nepal Group Tour - Last 3 Seats!</span>
+                <span>•</span>
+            </div>
+        </section>
+
+        <section class="px-6 md:px-16 lg:px-24 py-20">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <p class="text-clay font-bold tracking-widest uppercase">Explore Home</p>
+                    <h2 class="text-4xl md:text-5xl font-black">Amar Sonar Bangla</h2>
+                </div>
+                <a href="destinations.html" class="hidden md:flex items-center gap-2 font-bold hover:text-clay transition-colors">See all <i class="ph-bold ph-arrow-up-right"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px]">
+                <div class="md:col-span-2 md:row-span-2 rounded-3xl overflow-hidden relative group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1587313838271-9f9316d9b9a6?q=80&w=1000" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Sundarbans">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-sand text-3xl font-bold">The Sundarbans</h3>
+                        <p class="text-gray-300">Mangrove Safari & Wildlife</p>
+                    </div>
+                </div>
+                <div class="rounded-3xl overflow-hidden relative group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1620958153434-d2e82b79a786?q=80&w=500" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Sylhet">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-sand text-2xl font-bold">Sylhet</h3>
+                        <p class="text-gray-300 text-sm">Tea Gardens & Waterfalls</p>
+                    </div>
+                </div>
+                <div class="rounded-3xl overflow-hidden relative group cursor-pointer bg-forest flex items-center justify-center p-6 text-center">
+                    <div>
+                        <i class="ph ph-map-pin text-5xl text-sun mb-2"></i>
+                        <h3 class="text-sand text-2xl font-bold">Cox's Bazar</h3>
+                        <p class="text-gray-300 text-sm mt-2">Custom beach resort packages available.</p>
+                        <button class="mt-4 px-4 py-2 border border-sun text-sun rounded-full hover:bg-sun hover:text-forest transition-colors text-sm font-bold">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-forest text-sand relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#eab308 1px, transparent 1px); background-size: 20px 20px;"></div>
+            
+            <div class="px-6 md:px-16 lg:px-24 relative z-10 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 text-sun">Hajj & Umrah <br>Services</h2>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        Embark on the most important journey of your life with complete peace of mind. We handle the visas, premium accommodations near the Haram, and guided Ziyarat, so you can focus entirely on your prayers.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-sun text-xl"></i> Guaranteed Visa Processing</li>
+                        <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-sun text-xl"></i> 5-Star & 3-Star Hotel Options</li>
+                        <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-sun text-xl"></i> Experienced Bengali/Arabic Guides</li>
+                    </ul>
+                    <a href="hajj-umrah.html" class="inline-block bg-sun text-forest px-8 py-4 rounded-full font-black text-lg hover:scale-105 transition-transform shadow-[0_0_20px_rgba(234,179,8,0.3)]">View Umrah Packages</a>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=800" class="rounded-[40px] shadow-2xl border-4 border-leaf/30" alt="Makkah">
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 pl-6 md:pl-16 lg:pl-24 overflow-hidden">
+            <div class="pr-6 md:pr-16 lg:pr-24 mb-10 flex justify-between items-end">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black text-forest">Global Gateways</h2>
+                    <p class="text-gray-600 mt-2">Swipe to explore popular international spots</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="scrollGateways('left')" class="w-12 h-12 rounded-full border border-forest flex items-center justify-center hover:bg-forest hover:text-sand transition-colors"><i class="ph-bold ph-arrow-left"></i></button>
+                    <button onclick="scrollGateways('right')" class="w-12 h-12 rounded-full bg-forest text-sand flex items-center justify-center hover:bg-clay transition-colors"><i class="ph-bold ph-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div id="gateways-container" class="flex gap-6 overflow-x-auto hide-scroll pb-10 snap-x">
+                <div class="min-w-[300px] md:min-w-[400px] snap-center">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=600" class="w-full h-64 object-cover rounded-3xl mb-4" alt="Dubai">
+                    <h3 class="text-2xl font-bold">Dubai, UAE</h3>
+                    <p class="text-gray-600">Shopping, Desert Safaris & Luxury</p>
+                </div>
+                <div class="min-w-[300px] md:min-w-[400px] snap-center">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=600" class="w-full h-64 object-cover rounded-3xl mb-4" alt="Bali">
+                    <h3 class="text-2xl font-bold">Bali, Indonesia</h3>
+                    <p class="text-gray-600">Couples retreat & Nature</p>
+                </div>
+                <div class="min-w-[300px] md:min-w-[400px] snap-center">
+                    <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=600" class="w-full h-64 object-cover rounded-3xl mb-4" alt="Thailand">
+                    <h3 class="text-2xl font-bold">Phuket, Thailand</h3>
+                    <p class="text-gray-600">Beaches & Street Food</p>
+                </div>
+                <div class="min-w-[300px] md:min-w-[400px] snap-center pr-6">
+                    <img src="https://images.unsplash.com/photo-1506461883276-594a12b11cf3?q=80&w=600" class="w-full h-64 object-cover rounded-3xl mb-4" alt="India">
+                    <h3 class="text-2xl font-bold">Kashmir, India</h3>
+                    <p class="text-gray-600">The Heaven on Earth</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="px-6 md:px-16 lg:px-24 py-16 bg-leaf text-sand rounded-[50px] mx-4 md:mx-10 my-10 shadow-2xl">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <i class="ph ph-passport text-6xl text-sun mb-4"></i>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Quick Visa Checker</h2>
+                <p class="text-gray-300">Select your destination to see required documents and processing time for Bangladeshi Passports.</p>
+            </div>
+
+            <div class="bg-forest p-6 md:p-10 rounded-3xl shadow-inner max-w-3xl mx-auto">
+                <form id="visa-form" onsubmit="checkVisa(event)" class="flex flex-col md:flex-row gap-4">
+                    <select id="visa-country" class="flex-1 bg-sand text-forest px-6 py-4 rounded-xl font-bold outline-none" required>
+                        <option value="" disabled selected>Where do you want to go?</option>
+                        <option value="dubai">Dubai (UAE)</option>
+                        <option value="thailand">Thailand</option>
+                        <option value="india">India</option>
+                        <option value="singapore">Singapore</option>
+                    </select>
+                    <button type="submit" class="bg-sun text-forest px-8 py-4 rounded-xl font-black hover:bg-yellow-400 transition-colors whitespace-nowrap">Check Now</button>
+                </form>
+
+                <div id="visa-result" class="hidden mt-8 pt-8 border-t border-leaf/50">
+                    <h4 class="text-xl font-bold text-sun mb-2" id="vr-title">Result</h4>
+                    <p class="mb-4" id="vr-time">Processing time: --</p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-300" id="vr-docs">
+                        </ul>
+                    <a href="visa-processing.html" class="inline-block mt-6 text-sm underline hover:text-sun">View full visa details</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 md:px-16 lg:px-24">
+            <h2 class="text-4xl font-black text-center mb-16 text-forest">How We Craft Your Journey</h2>
+            <div class="max-w-4xl mx-auto relative border-l-4 border-clay pl-8 space-y-12">
+                
+                <div class="relative">
+                    <div class="absolute -left-[42px] top-0 w-8 h-8 bg-sand border-4 border-clay rounded-full flex items-center justify-center text-clay font-bold text-sm">1</div>
+                    <h3 class="text-2xl font-bold mb-2">The Dream Chat</h3>
+                    <p class="text-gray-600">We hop on a call (or you visit our Dhaka office for coffee) to discuss your budget, dates, and exact vibe. No generic packages.</p>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute -left-[42px] top-0 w-8 h-8 bg-sand border-4 border-clay rounded-full flex items-center justify-center text-clay font-bold text-sm">2</div>
+                    <h3 class="text-2xl font-bold mb-2">The Blueprint</h3>
+                    <p class="text-gray-600">Our team designs a bespoke itinerary, handles the visa headache, and books the best-reviewed stays.</p>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute -left-[42px] top-0 w-8 h-8 bg-clay border-4 border-clay rounded-full flex items-center justify-center text-sand font-bold text-sm"><i class="ph-bold ph-airplane-tilt"></i></div>
+                    <h3 class="text-2xl font-bold mb-2">Takeoff & Support</h3>
+                    <p class="text-gray-600">You fly. We stay on 24/7 WhatsApp standby to ensure every transfer and tour goes perfectly.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-20 bg-gray-100 px-6 md:px-16 lg:px-24">
+            <h2 class="text-4xl font-black text-center mb-12">Stories from the Road</h2>
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm break-inside-avoid">
+                    <div class="flex text-sun mb-4">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"The Umrah package was flawless. My elderly parents had zero issues with the wheelchair access and the hotel was literally 2 minutes from Al Masjid an Nabawi."</p>
+                    <p class="font-bold text-forest">- Shafiqur Rahman</p>
+                </div>
+                <div class="bg-forest text-sand p-6 rounded-3xl shadow-sm break-inside-avoid">
+                    <i class="ph-fill ph-quotes text-4xl text-leaf mb-2"></i>
+                    <p class="italic mb-4">"Took my wife to Bali for our honeymoon. They planned a private candlelight dinner that wasn't even on the main itinerary. Highly recommend their custom tours!"</p>
+                    <p class="font-bold text-sun">- Nusrat & Hasan</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm break-inside-avoid">
+                    <div class="flex text-sun mb-4">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"Visa processing for Dubai was incredibly fast. I just submitted the docs online and they handled the rest. Got it in 3 days."</p>
+                    <p class="font-bold text-forest">- Tanvir Ahmed</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="relative z-20 px-6 md:px-16 lg:px-24 -mb-24 mt-20">
+            <div class="bg-clay p-10 md:p-16 rounded-[40px] text-center text-sand shadow-2xl">
+                <h2 class="text-3xl md:text-5xl font-black mb-6">Let's craft your next memory.</h2>
+                <p class="mb-8 text-lg max-w-2xl mx-auto">Drop your email to get exclusive flash deals on domestic resorts and international flights before they go public.</p>
+                
+                <form id="subscribe-form" onsubmit="handleSubscribe(event)" class="flex flex-col md:flex-row justify-center max-w-xl mx-auto gap-2">
+                    <input type="email" id="sub-email" placeholder="yourname@email.com" class="px-6 py-4 rounded-full text-forest w-full outline-none font-medium" required>
+                    <button type="submit" class="bg-forest text-sand px-8 py-4 rounded-full font-bold hover:bg-leaf transition-colors whitespace-nowrap">Join the Club</button>
+                </form>
+                <p id="sub-msg" class="text-sm mt-4 font-bold hidden">Thanks! You're on the list.</p>
+            </div>
+        </section>
+
+        <footer class="bg-forest text-sand pt-40 pb-10 px-6 md:px-16 lg:px-24 rounded-t-[50px]">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-leaf pb-12 mb-8">
+                <div class="md:col-span-2">
+                    <h2 class="text-5xl md:text-7xl font-black text-sun mb-4">JOURNEY.</h2>
+                    <p class="text-gray-400 max-w-sm">Redefining travel experiences for Bangladeshis. Government approved. ATAB Member.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-xl mb-6 tracking-widest uppercase">Quick links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="about-us.html" class="hover:text-sun transition-colors">Our Story</a></li>
+                        <li><a href="destinations.html" class="hover:text-sun transition-colors">Destinations</a></li>
+                        <li><a href="packages.html" class="hover:text-sun transition-colors">Holiday Packages</a></li>
+                        <li><a href="custom-tour.html" class="hover:text-sun transition-colors">Custom Tours</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-xl mb-6 tracking-widest uppercase">Reach out</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><i class="ph ph-map-pin mr-2 text-sun"></i> Banani, Dhaka, BD</li>
+                        <li><i class="ph ph-phone mr-2 text-sun"></i> +880 1234 567890</li>
+                        <li><i class="ph ph-envelope mr-2 text-sun"></i> hello@journeycraft.bd</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 JourneyCraft Travel Agency. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0 text-2xl">
+                    <a href="#" class="hover:text-sun transition-colors"><i class="ph-fill ph-facebook-logo"></i></a>
+                    <a href="#" class="hover:text-sun transition-colors"><i class="ph-fill ph-instagram-logo"></i></a>
+                    <a href="#" class="hover:text-sun transition-colors"><i class="ph-fill ph-whatsapp-logo"></i></a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <style>
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+
+    <script>
+        // Mood Filter Logic
+        const moods = {
+            peace: {
+                title: "Sajek Valley Retreat",
+                tag: "Recommended for Peace",
+                desc: "Escape above the clouds. A 3-day serene getaway perfect for disconnecting from the Dhaka traffic.",
+                img: "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?q=80&w=500"
+            },
+            adventure: {
+                title: "Bandarban Trekking",
+                tag: "Recommended for Adventure",
+                desc: "Conquer Keokradong. A thrilling 4-day expedition with tribal homestays and wild trails.",
+                img: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=500"
+            },
+            family: {
+                title: "Maldives Family Resort",
+                tag: "Recommended for Family",
+                desc: "All-inclusive, kid-friendly water villas. Zero stress, maximum bonding time.",
+                img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=500"
+            },
+            spiritual: {
+                title: "Premium Umrah Package",
+                tag: "Recommended for Spiritual",
+                desc: "14-day guided journey with 5-star accommodation near the Haram. Guided by scholars.",
+                img: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?q=80&w=500"
+            }
+        };
+
+        function filterMood(moodKey) {
+            // Update buttons
+            const buttons = document.querySelectorAll('#mood-buttons button');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-forest', 'text-sand');
+                btn.classList.add('text-forest');
+            });
+            event.target.classList.add('bg-forest', 'text-sand');
+            event.target.classList.remove('text-forest');
+
+            // Animate and update content
+            const resultDiv = document.getElementById('mood-result');
+            resultDiv.style.opacity = 0;
+            
+            setTimeout(() => {
+                const data = moods[moodKey];
+                document.getElementById('mood-title').innerText = data.title;
+                document.getElementById('mood-tag').innerText = data.tag;
+                document.getElementById('mood-desc').innerText = data.desc;
+                document.getElementById('mood-img').src = data.img;
+                resultDiv.style.opacity = 1;
+            }, 300);
+        }
+
+        // Horizontal Scroll Logic
+        function scrollGateways(direction) {
+            const container = document.getElementById('gateways-container');
+            const scrollAmount = 350;
+            if(direction === 'left') {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // Visa Checker Logic
+        const visaData = {
+            dubai: { time: "3 - 5 Working Days", docs: ["Passport Copy (6 months valid)", "Recent Photo (White Background)", "NID Copy"] },
+            thailand: { time: "5 - 7 Working Days", docs: ["Original Passport", "6 Months Bank Statement", "NOC from Employer", "Recent Photos"] },
+            india: { time: "7 - 10 Working Days", docs: ["Original Passport", "Utility Bill", "NID/Birth Certificate", "Proof of Profession"] },
+            singapore: { time: "4 - 6 Working Days", docs: ["Original Passport", "LOI (Letter of Introduction)", "Bank Statement", "Visiting Card"] }
+        };
+
+        function checkVisa(e) {
+            e.preventDefault();
+            const country = document.getElementById('visa-country').value;
+            if(!country) return;
+
+            const data = visaData[country];
+            const countryName = document.getElementById('visa-country').options[document.getElementById('visa-country').selectedIndex].text;
+            
+            document.getElementById('vr-title').innerText = `${countryName} Visa Info`;
+            document.getElementById('vr-time').innerText = `Processing time: ${data.time}`;
+            
+            const docsUl = document.getElementById('vr-docs');
+            docsUl.innerHTML = '';
+            data.docs.forEach(doc => {
+                const li = document.createElement('li');
+                li.innerText = doc;
+                docsUl.appendChild(li);
+            });
+
+            document.getElementById('visa-result').classList.remove('hidden');
+            document.getElementById('visa-result').classList.add('animate-pulse');
+            setTimeout(() => document.getElementById('visa-result').classList.remove('animate-pulse'), 500);
+        }
+
+        // Newsletter Logic
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const email = document.getElementById('sub-email').value;
+            if(email) {
+                document.getElementById('sub-email').value = '';
+                const msg = document.getElementById('sub-msg');
+                msg.classList.remove('hidden');
+                setTimeout(() => msg.classList.add('hidden'), 3000);
+            }
+        }
+    </script>
+</body>
+</html>

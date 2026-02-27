@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hajj & Umrah | JourneyCraft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        sand: '#fdfbf7',
+                        clay: '#c46a48',
+                        forest: '#1e3f32',
+                        leaf: '#2c5c48',
+                        sun: '#eab308'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fdfbf7; color: #1e3f32; }
+        .fade-in { animation: fadeIn 0.4s ease-in-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Custom Checkbox */
+        .check-item input:checked + div { background-color: #1e3f32; border-color: #1e3f32; }
+        .check-item input:checked + div i { opacity: 1; }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen relative overflow-x-hidden">
+
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 md:top-0 md:bottom-0 md:h-screen w-[90%] md:w-24 bg-forest text-sand z-50 rounded-full md:rounded-none md:rounded-r-3xl flex md:flex-col items-center justify-between py-4 px-6 md:px-0 md:py-10 shadow-2xl transition-all duration-300">
+        <a href="index.html" class="font-black text-xl md:text-2xl tracking-tighter hidden md:block rotate-180" style="writing-mode: vertical-rl;">JOURNEY</a>
+        <a href="index.html" class="md:hidden font-black text-xl text-sun"><i class="ph-fill ph-paper-plane-tilt"></i></a>
+        
+        <div class="flex md:flex-col gap-6 md:gap-10 text-2xl">
+            <a href="index.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-house"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Home</span>
+            </a>
+            <a href="destinations.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-map-trifold"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Destinations</span>
+            </a>
+            <a href="packages.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-suitcase"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Packages</span>
+            </a>
+            <a href="visa-processing.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-passport"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Visa Info</span>
+            </a>
+            <a href="contact.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-phone-call"></i>
+                <span class="absolute bottom-10 md:left-14 md:top-1/2 md:-translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Contact</span>
+            </a>
+        </div>
+
+        <button class="w-10 h-10 bg-sun text-forest rounded-full flex items-center justify-center font-bold hover:scale-110 transition-transform">
+            <i class="ph-fill ph-magnifying-glass"></i>
+        </button>
+    </nav>
+
+    <main class="flex-1 md:ml-24 pb-24 md:pb-0">
+
+        <header class="relative min-h-[70vh] flex items-center justify-center text-center px-6 rounded-bl-[100px] overflow-hidden bg-forest z-10">
+            <div class="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=1200')] bg-cover bg-center"></div>
+            <div class="absolute inset-0 bg-forest/80"></div>
+            
+            <div class="relative z-20 max-w-3xl">
+                <span class="text-sun font-bold tracking-[0.3em] uppercase mb-4 block text-sm">Bismillahir Rahmanir Raheem</span>
+                <h1 class="text-5xl md:text-7xl font-black text-sand mb-6 leading-tight">
+                    The Journey of <br> <span class="text-sun italic font-serif font-light">a Lifetime</span>
+                </h1>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-10">
+                    Experience a seamless, spiritually uplifting Hajj and Umrah. We handle the visas, flights, and logistics so you can focus purely on your devotion.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#packages" class="bg-sun text-forest px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform">View Packages</a>
+                    <a href="#consultation" class="bg-transparent border border-sand text-sand px-8 py-4 rounded-full font-bold hover:bg-sand hover:text-forest transition-colors">Speak to a Muallim</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="px-6 md:px-16 lg:px-24 py-12 relative z-20 -mt-10">
+            <div class="bg-white rounded-3xl shadow-xl p-8 flex flex-wrap justify-around items-center gap-6 border border-gray-100">
+                <div class="text-center flex-1 min-w-[150px]">
+                    <i class="ph-fill ph-certificate text-4xl text-clay mb-2"></i>
+                    <h4 class="font-bold text-forest">MoRA Approved</h4>
+                    <p class="text-xs text-gray-500">Authorized BD Agency</p>
+                </div>
+                <div class="hidden md:block w-px h-12 bg-gray-200"></div>
+                <div class="text-center flex-1 min-w-[150px]">
+                    <i class="ph-fill ph-airplane-in-flight text-4xl text-clay mb-2"></i>
+                    <h4 class="font-bold text-forest">Direct Flights</h4>
+                    <p class="text-xs text-gray-500">Dhaka to Jeddah/Madinah</p>
+                </div>
+                <div class="hidden md:block w-px h-12 bg-gray-200"></div>
+                <div class="text-center flex-1 min-w-[150px]">
+                    <i class="ph-fill ph-users text-4xl text-clay mb-2"></i>
+                    <h4 class="font-bold text-forest">Bengali Guides</h4>
+                    <p class="text-xs text-gray-500">Experienced Muallims</p>
+                </div>
+                <div class="hidden md:block w-px h-12 bg-gray-200"></div>
+                <div class="text-center flex-1 min-w-[150px]">
+                    <i class="ph-fill ph-first-aid text-4xl text-clay mb-2"></i>
+                    <h4 class="font-bold text-forest">Medical Support</h4>
+                    <p class="text-xs text-gray-500">24/7 on-ground help</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="packages" class="py-20 px-6 md:px-16 lg:px-24">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-forest mb-4">Umrah Packages 2026</h2>
+                <p class="text-gray-600 max-w-xl mx-auto">Transparent pricing. No hidden fees. Choose the tier that best fits your family's needs and comfort level.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+                <button onclick="switchTab('economy')" id="btn-economy" class="tab-btn px-8 py-3 rounded-full font-bold border-2 border-forest bg-forest text-sand transition-all">Economy (14 Days)</button>
+                <button onclick="switchTab('premium')" id="btn-premium" class="tab-btn px-8 py-3 rounded-full font-bold border-2 border-forest text-forest hover:bg-forest/10 transition-all">Premium (10 Days)</button>
+                <button onclick="switchTab('vip')" id="btn-vip" class="tab-btn px-8 py-3 rounded-full font-bold border-2 border-forest text-forest hover:bg-forest/10 transition-all">VIP Custom</button>
+            </div>
+
+            <div class="max-w-5xl mx-auto bg-white rounded-[40px] shadow-lg border border-gray-100 overflow-hidden min-h-[400px]">
+                
+                <div id="tab-economy" class="tab-content flex flex-col md:flex-row fade-in">
+                    <div class="md:w-2/5 bg-leaf text-sand p-10 flex flex-col justify-center">
+                        <h3 class="text-3xl font-black mb-2">Economy Saver</h3>
+                        <p class="text-sun font-bold mb-6">14 Days / 13 Nights</p>
+                        <p class="text-5xl font-black mb-2">৳ 145,000 <span class="text-lg font-normal text-gray-300">/person</span></p>
+                        <p class="text-sm text-gray-300 mb-8">*Quad sharing basis</p>
+                        <a href="#consultation" class="bg-sun text-forest text-center py-4 rounded-full font-bold hover:bg-yellow-400 transition-colors w-full">Select Economy</a>
+                    </div>
+                    <div class="md:w-3/5 p-10">
+                        <h4 class="font-bold text-xl mb-6 border-b pb-2">What is Included:</h4>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> Umrah Visa with Health Insurance</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> Connecting Flights (Kuwait Airways / Air Arabia)</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> 3-Star Hotel in Makkah (800m from Haram with shuttle)</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> 3-Star Hotel in Madinah (400m from Masjid an-Nabawi)</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> AC Bus for Jeddah-Makkah-Madinah transfers</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> Basic Ziyarat in both holy cities</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="tab-premium" class="tab-content hidden flex flex-col md:flex-row">
+                    <div class="md:w-2/5 bg-forest text-sand p-10 flex flex-col justify-center">
+                        <h3 class="text-3xl font-black mb-2">Premium Comfort</h3>
+                        <p class="text-sun font-bold mb-6">10 Days / 9 Nights</p>
+                        <p class="text-5xl font-black mb-2">৳ 185,000 <span class="text-lg font-normal text-gray-300">/person</span></p>
+                        <p class="text-sm text-gray-300 mb-8">*Double sharing basis</p>
+                        <a href="#consultation" class="bg-sun text-forest text-center py-4 rounded-full font-bold hover:bg-yellow-400 transition-colors w-full">Select Premium</a>
+                    </div>
+                    <div class="md:w-3/5 p-10">
+                        <h4 class="font-bold text-xl mb-6 border-b pb-2">What is Included:</h4>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> Umrah Visa with Health Insurance & Fast Track</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> Direct Flights (Biman Bangladesh / Saudia)</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> 4-Star Hotel in Makkah (within 250m walking distance)</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> 4-Star Hotel in Madinah (Markaziya area)</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> Private Car/GMC for intercity transfers</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-check text-clay mt-1"></i> Dedicated Bengali Muallim & Daily Breakfast</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="tab-vip" class="tab-content hidden flex flex-col md:flex-row">
+                    <div class="md:w-2/5 bg-clay text-sand p-10 flex flex-col justify-center">
+                        <h3 class="text-3xl font-black mb-2">VIP Custom</h3>
+                        <p class="text-sand font-bold mb-6">Flexible Duration</p>
+                        <p class="text-4xl font-black mb-2">Custom Quote</p>
+                        <p class="text-sm text-sand/80 mb-8">Tailored for your family</p>
+                        <a href="#consultation" class="bg-forest text-sand text-center py-4 rounded-full font-bold hover:bg-leaf transition-colors w-full">Request Quote</a>
+                    </div>
+                    <div class="md:w-3/5 p-10">
+                        <h4 class="font-bold text-xl mb-6 border-b pb-2">Exclusive Benefits:</h4>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex gap-3"><i class="ph-bold ph-star text-sun mt-1"></i> 5-Star Luxury Hotels (e.g., Fairmont Clock Tower, Hilton)</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-star text-sun mt-1"></i> Haram View / Kaaba View Rooms available</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-star text-sun mt-1"></i> VIP Meet & Assist at Jeddah Airport</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-star text-sun mt-1"></i> Luxury SUV Private Transfers throughout</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-star text-sun mt-1"></i> Business Class flight options</li>
+                            <li class="flex gap-3"><i class="ph-bold ph-star text-sun mt-1"></i> Extended Ziyarat including Taif</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-6 md:px-16 lg:px-24 bg-sand">
+            <h2 class="text-3xl font-black text-center mb-12 text-forest">Accommodation That Matters</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md group relative">
+                    <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=600" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" alt="Makkah Hotel">
+                    <div class="p-8 relative">
+                        <div class="absolute -top-6 right-8 bg-sun text-forest font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                            <i class="ph-bold ph-person-simple-walk"></i> 5 Mins Walk
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Makkah Hotels</h3>
+                        <p class="text-gray-600 mb-4">We prioritize hotels strictly located in Ajyad, Ibrahim Al Khalil, and directly in front of the King Abdulaziz Gate to minimize walking for elderly pilgrims.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-gray-100 text-xs font-bold rounded-full">Anjum Hotel</span>
+                            <span class="px-3 py-1 bg-gray-100 text-xs font-bold rounded-full">Swissotel Makkah</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md group relative">
+                    <img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?q=80&w=600" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" alt="Madinah Hotel">
+                    <div class="p-8 relative">
+                        <div class="absolute -top-6 right-8 bg-sun text-forest font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                            <i class="ph-bold ph-person-simple-walk"></i> 2 Mins Walk
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Madinah Hotels</h3>
+                        <p class="text-gray-600 mb-4">All our partnered hotels are situated in the North Markaziya area, providing the closest and easiest access to the ladies' gates and the Rawdah.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-gray-100 text-xs font-bold rounded-full">Pullman Zamzam</span>
+                            <span class="px-3 py-1 bg-gray-100 text-xs font-bold rounded-full">Dallah Taibah</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-20 px-6 md:px-16 lg:px-24">
+            <h2 class="text-3xl font-black text-center mb-4">Included Ziyarat (Sightseeing)</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Explore the historical and Islamic landmarks with our knowledgeable Bengali-speaking guides who explain the significance of each site.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="rounded-2xl overflow-hidden relative group h-48">
+                    <img src="https://images.unsplash.com/photo-1628189814407-e8ba950fc1b0?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition-transform" alt="Jabal Al Nour">
+                    <div class="absolute inset-0 bg-black/50 flex items-center justify-center p-4 text-center">
+                        <h4 class="text-sand font-bold text-lg">Jabal Al-Nour (Cave of Hira)</h4>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden relative group h-48">
+                    <img src="https://images.unsplash.com/photo-1542037104857-ffcb0b07bb1c?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition-transform" alt="Arafat">
+                    <div class="absolute inset-0 bg-black/50 flex items-center justify-center p-4 text-center">
+                        <h4 class="text-sand font-bold text-lg">Mount Arafat & Mina</h4>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden relative group h-48">
+                    <img src="https://images.unsplash.com/photo-1580852300654-03c803a14e24?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition-transform" alt="Quba Mosque">
+                    <div class="absolute inset-0 bg-black/50 flex items-center justify-center p-4 text-center">
+                        <h4 class="text-sand font-bold text-lg">Masjid Quba</h4>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden relative group h-48">
+                    <img src="https://images.unsplash.com/photo-1594950346083-255e4bf512e0?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition-transform" alt="Uhud">
+                    <div class="absolute inset-0 bg-black/50 flex items-center justify-center p-4 text-center">
+                        <h4 class="text-sand font-bold text-lg">Mount Uhud</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-6 md:px-16 lg:px-24 bg-forest text-sand rounded-[50px] mx-4 md:mx-10 my-10 shadow-2xl">
+            <h2 class="text-3xl font-black text-center mb-16 text-sun">How to Book Your Umrah</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center relative">
+                <div class="hidden md:block absolute top-10 left-[12%] right-[12%] h-0.5 bg-leaf z-0"></div>
+                
+                <div class="relative z-10">
+                    <div class="w-20 h-20 bg-leaf rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-forest shadow-lg">
+                        <i class="ph-bold ph-phone text-3xl text-sun"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">1. Consultation</h4>
+                    <p class="text-sm text-gray-300">Call us to discuss your dates, budget, and family size.</p>
+                </div>
+                <div class="relative z-10">
+                    <div class="w-20 h-20 bg-leaf rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-forest shadow-lg">
+                        <i class="ph-bold ph-file-text text-3xl text-sun"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">2. Submit Docs</h4>
+                    <p class="text-sm text-gray-300">Provide original passports and a recent photograph.</p>
+                </div>
+                <div class="relative z-10">
+                    <div class="w-20 h-20 bg-leaf rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-forest shadow-lg">
+                        <i class="ph-bold ph-stamp text-3xl text-sun"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">3. Visa & Booking</h4>
+                    <p class="text-sm text-gray-300">We process your e-visa within 3 days and confirm hotels.</p>
+                </div>
+                <div class="relative z-10">
+                    <div class="w-20 h-20 bg-sun rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-forest shadow-lg">
+                        <i class="ph-bold ph-airplane-takeoff text-3xl text-forest"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">4. Fly</h4>
+                    <p class="text-sm text-gray-300">Attend our pre-departure briefing and embark on your journey.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-6 md:px-16 lg:px-24">
+            <div class="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-[40px] shadow-xl border border-gray-100">
+                <div class="flex items-center gap-4 mb-6">
+                    <i class="ph-fill ph-check-square-offset text-4xl text-clay"></i>
+                    <h2 class="text-3xl font-black text-forest">Your Pre-Travel Checklist</h2>
+                </div>
+                <p class="text-gray-600 mb-8">Use this handy interactive list to ensure you don't forget anything important before heading to the airport.</p>
+                
+                <div class="mb-8">
+                    <div class="flex justify-between text-sm font-bold text-forest mb-2">
+                        <span>Preparation Progress</span>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div id="progress-bar" class="bg-clay h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-3" id="checklist">
+                    <label class="check-item flex items-center gap-4 p-4 rounded-xl border border-gray-100 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" class="hidden item-check" onchange="updateProgress()">
+                        <div class="w-6 h-6 rounded border-2 border-gray-300 flex items-center justify-center transition-colors">
+                            <i class="ph-bold ph-check text-white opacity-0 text-sm transition-opacity"></i>
+                        </div>
+                        <span class="font-medium select-none">Original Passport (6 months validity)</span>
+                    </label>
+
+                    <label class="check-item flex items-center gap-4 p-4 rounded-xl border border-gray-100 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" class="hidden item-check" onchange="updateProgress()">
+                        <div class="w-6 h-6 rounded border-2 border-gray-300 flex items-center justify-center transition-colors">
+                            <i class="ph-bold ph-check text-white opacity-0 text-sm transition-opacity"></i>
+                        </div>
+                        <span class="font-medium select-none">Printed Umrah Visa & Flight Tickets</span>
+                    </label>
+
+                    <label class="check-item flex items-center gap-4 p-4 rounded-xl border border-gray-100 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" class="hidden item-check" onchange="updateProgress()">
+                        <div class="w-6 h-6 rounded border-2 border-gray-300 flex items-center justify-center transition-colors">
+                            <i class="ph-bold ph-check text-white opacity-0 text-sm transition-opacity"></i>
+                        </div>
+                        <span class="font-medium select-none">Ihram Garments (2 sets recommended for men)</span>
+                    </label>
+
+                    <label class="check-item flex items-center gap-4 p-4 rounded-xl border border-gray-100 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" class="hidden item-check" onchange="updateProgress()">
+                        <div class="w-6 h-6 rounded border-2 border-gray-300 flex items-center justify-center transition-colors">
+                            <i class="ph-bold ph-check text-white opacity-0 text-sm transition-opacity"></i>
+                        </div>
+                        <span class="font-medium select-none">Comfortable walking sandals (without stitches for men in Ihram)</span>
+                    </label>
+
+                    <label class="check-item flex items-center gap-4 p-4 rounded-xl border border-gray-100 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" class="hidden item-check" onchange="updateProgress()">
+                        <div class="w-6 h-6 rounded border-2 border-gray-300 flex items-center justify-center transition-colors">
+                            <i class="ph-bold ph-check text-white opacity-0 text-sm transition-opacity"></i>
+                        </div>
+                        <span class="font-medium select-none">Basic Medication (Paracetamol, gastric meds, band-aids)</span>
+                    </label>
+
+                    <label class="check-item flex items-center gap-4 p-4 rounded-xl border border-gray-100 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" class="hidden item-check" onchange="updateProgress()">
+                        <div class="w-6 h-6 rounded border-2 border-gray-300 flex items-center justify-center transition-colors">
+                            <i class="ph-bold ph-check text-white opacity-0 text-sm transition-opacity"></i>
+                        </div>
+                        <span class="font-medium select-none">Unscented soap & lotion (for use during Ihram)</span>
+                    </label>
+                </div>
+                
+                <p id="checklist-success" class="text-clay font-bold text-center mt-6 hidden animate-bounce">Alhamdulillah! You are ready to go.</p>
+            </div>
+        </section>
+
+        <section class="px-6 md:px-16 lg:px-24 py-10">
+            <div class="bg-gray-100 rounded-[40px] p-10 flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/3">
+                    <img src="https://images.unsplash.com/photo-1542037104857-ffcb0b07bb1c?q=80&w=400" class="rounded-3xl shadow-lg w-full h-64 object-cover" alt="Happy Pilgrim">
+                </div>
+                <div class="md:w-2/3">
+                    <div class="flex text-sun mb-4 text-2xl">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p class="text-xl md:text-2xl font-medium italic text-gray-700 leading-relaxed mb-6">
+                        "Sending my elderly parents for Umrah was a huge worry for me. JourneyCraft's team treated them like their own. The wheelchair assistance at the airport and the proximity of the hotel to the Haram made their journey incredibly peaceful."
+                    </p>
+                    <div>
+                        <p class="font-bold text-forest text-lg">Tariq Islam</p>
+                        <p class="text-sm text-gray-500">Dhaka, Bangladesh</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-6 md:px-16 lg:px-24 max-w-4xl mx-auto">
+            <h2 class="text-3xl font-black text-center mb-10 text-forest">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <div class="bg-white border border-gray-200 rounded-2xl p-2">
+                    <button class="w-full text-left px-6 py-4 font-bold flex justify-between items-center hover:text-clay" onclick="toggleFaq('u-faq1')">
+                        <span>Do women still need a Mahram to perform Umrah?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div id="u-faq1" class="hidden px-6 pb-4 text-gray-600">
+                        No. The Saudi Ministry of Hajj and Umrah recently updated the rules. Women of any age can now travel for Umrah without a Mahram, provided they are traveling with a safe group (like our guided agency tours).
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-2xl p-2">
+                    <button class="w-full text-left px-6 py-4 font-bold flex justify-between items-center hover:text-clay" onclick="toggleFaq('u-faq2')">
+                        <span>Can I perform multiple Umrahs on one trip?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div id="u-faq2" class="hidden px-6 pb-4 text-gray-600">
+                        Yes! Our Muallims can guide you to Masjid Aisha or Masjid al-Ji'ranah to enter into the state of Ihram again if you wish to perform another Umrah for deceased relatives.
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-2xl p-2">
+                    <button class="w-full text-left px-6 py-4 font-bold flex justify-between items-center hover:text-clay" onclick="toggleFaq('u-faq3')">
+                        <span>What is the payment policy?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div id="u-faq3" class="hidden px-6 pb-4 text-gray-600">
+                        We require a 60% advance payment at the time of booking to secure your flights and initiate the visa process. The remaining 40% must be cleared 7 days before your departure date.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="consultation" class="px-6 md:px-16 lg:px-24 mb-24 mt-10">
+            <div class="bg-clay p-10 md:p-16 rounded-[40px] text-sand shadow-2xl flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6">Start your preparation today.</h2>
+                    <p class="mb-8 text-lg text-sand/90">Leave your details below. One of our experienced Muallims will call you back within 24 hours to discuss your specific requirements and guide you through the next steps.</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-sand/20 flex items-center justify-center"><i class="ph-fill ph-phone-call text-2xl text-sand"></i></div>
+                        <div>
+                            <p class="text-sm text-sand/70">Or call us directly</p>
+                            <p class="font-bold text-xl">+880 1796 059406</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 w-full bg-white p-8 rounded-3xl text-forest">
+                    <form onsubmit="handleUmrahForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1">Full Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-clay">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">Mobile Number (BD)</label>
+                            <input type="tel" placeholder="01XXX-XXXXXX" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-clay">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">Number of Passengers</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-clay">
+                                <option>1-2 Persons</option>
+                                <option>3-5 Persons</option>
+                                <option>Group (6+ Persons)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-forest text-sand py-4 rounded-xl font-bold hover:bg-leaf transition-colors mt-2">Request Call Back</button>
+                    </form>
+                    <p id="form-success" class="text-green-600 font-bold text-center mt-4 hidden">Your request has been sent successfully!</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-forest text-sand pt-40 pb-10 px-6 md:px-16 lg:px-24 rounded-t-[50px]">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-leaf pb-12 mb-8">
+                <div class="md:col-span-2">
+                    <h2 class="text-5xl md:text-7xl font-black text-sun mb-4">JOURNEY.</h2>
+                    <p class="text-gray-400 max-w-sm">Redefining travel experiences for Bangladeshis. Government approved. ATAB Member.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-xl mb-6 tracking-widest uppercase">Quick links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="about-us.html" class="hover:text-sun transition-colors">Our Story</a></li>
+                        <li><a href="destinations.html" class="hover:text-sun transition-colors">Destinations</a></li>
+                        <li><a href="packages.html" class="hover:text-sun transition-colors">Holiday Packages</a></li>
+                        <li><a href="custom-tour.html" class="hover:text-sun transition-colors">Custom Tours</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-xl mb-6 tracking-widest uppercase">Reach out</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><i class="ph ph-map-pin mr-2 text-sun"></i> Banani, Dhaka, BD</li>
+                        <li><i class="ph ph-phone mr-2 text-sun"></i> +880 1234 567890</li>
+                        <li><i class="ph ph-envelope mr-2 text-sun"></i> hello@journeycraft.bd</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 JourneyCraft Travel Agency. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0 text-2xl">
+                    <a href="#" class="hover:text-sun transition-colors"><i class="ph-fill ph-facebook-logo"></i></a>
+                    <a href="#" class="hover:text-sun transition-colors"><i class="ph-fill ph-instagram-logo"></i></a>
+                    <a href="#" class="hover:text-sun transition-colors"><i class="ph-fill ph-whatsapp-logo"></i></a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // 1. Tab Switcher Logic for Packages
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('fade-in');
+            });
+            // Reset all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-forest', 'text-sand');
+                btn.classList.add('text-forest', 'hover:bg-forest/10');
+            });
+            
+            // Show selected content and activate button
+            const selectedContent = document.getElementById('tab-' + tabId);
+            selectedContent.classList.remove('hidden');
+            // Slight delay to trigger CSS animation
+            setTimeout(() => selectedContent.classList.add('fade-in'), 10);
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('bg-forest', 'text-sand');
+            activeBtn.classList.remove('text-forest', 'hover:bg-forest/10');
+        }
+
+        // 2. Interactive Checklist Logic
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.item-check');
+            const total = checkboxes.length;
+            let checked = 0;
+
+            checkboxes.forEach(box => {
+                if(box.checked) checked++;
+            });
+
+            const percentage = Math.round((checked / total) * 100);
+            
+            // Update UI
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = percentage + '%';
+
+            const successMsg = document.getElementById('checklist-success');
+            if(percentage === 100) {
+                successMsg.classList.remove('hidden');
+            } else {
+                successMsg.classList.add('hidden');
+            }
+        }
+
+        // 3. Simple FAQ Accordion
+        function toggleFaq(id) {
+            const el = document.getElementById(id);
+            const icon = el.previousElementSibling.querySelector('i');
+            if(el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                el.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // 4. Form Submission Mock
+        function handleUmrahForm(e) {
+            e.preventDefault();
+            // Clear form (optional)
+            e.target.reset();
+            // Show success message
+            const msg = document.getElementById('form-success');
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 4000);
+        }
+    </script>
+</body>
+</html>

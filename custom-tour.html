@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Journey | JourneyCraft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        sand: '#fdfbf7', clay: '#c46a48', forest: '#1e3f32', leaf: '#2c5c48', sun: '#eab308'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fdfbf7; color: #1e3f32; }
+        .step-content { display: none; }
+        .step-content.active { display: block; animation: slideIn 0.4s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        .option-card.selected { border-color: #c46a48; background-color: #fdf2f0; }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen relative overflow-x-hidden">
+
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 md:top-0 md:bottom-0 md:h-screen w-[90%] md:w-24 bg-forest text-sand z-50 rounded-full md:rounded-none md:rounded-r-3xl flex md:flex-col items-center justify-between py-4 px-6 md:px-0 md:py-10 shadow-2xl transition-all duration-300">
+        <a href="index.html" class="font-black text-xl md:text-2xl tracking-tighter hidden md:block rotate-180" style="writing-mode: vertical-rl;">JOURNEY</a>
+        <a href="index.html" class="md:hidden font-black text-xl text-sun"><i class="ph-fill ph-paper-plane-tilt"></i></a>
+        <div class="flex md:flex-col gap-6 md:gap-10 text-2xl">
+            <a href="index.html" class="hover:text-sun transition-colors group relative"><i class="ph ph-house"></i></a>
+            <a href="destinations.html" class="hover:text-sun transition-colors group relative"><i class="ph ph-map-trifold"></i></a>
+            <a href="packages.html" class="hover:text-sun transition-colors group relative"><i class="ph ph-suitcase"></i></a>
+            <a href="visa-processing.html" class="hover:text-sun transition-colors group relative"><i class="ph ph-passport"></i></a>
+            <a href="contact.html" class="hover:text-sun transition-colors group relative"><i class="ph ph-phone-call"></i></a>
+        </div>
+        <button class="w-10 h-10 bg-sun text-forest rounded-full flex items-center justify-center font-bold hover:scale-110 transition-transform"><i class="ph-fill ph-magnifying-glass"></i></button>
+    </nav>
+
+    <main class="flex-1 md:ml-24 pb-24 md:pb-0">
+
+        <header class="pt-20 pb-10 px-6 md:px-16 lg:px-24">
+            <div class="max-w-3xl">
+                <p class="text-clay font-bold text-lg mb-2 tracking-widest uppercase">Custom Studio</p>
+                <h1 class="text-5xl md:text-7xl font-black leading-[1.1] text-forest mb-6">
+                    You dream it. <br>
+                    <span class="text-clay italic font-serif">We build it.</span>
+                </h1>
+                <p class="text-xl text-gray-600">Don't fit into a box? Use our journey builder to tell us exactly what you want. No generic itineraries, only personal stories.</p>
+            </div>
+        </header>
+
+        <section class="px-6 md:px-16 lg:px-24 mb-20">
+            <div class="bg-white rounded-[40px] shadow-2xl border border-gray-100 overflow-hidden max-w-5xl mx-auto flex flex-col md:flex-row min-h-[600px]">
+                
+                <div class="md:w-1/4 bg-forest p-10 text-sand">
+                    <h3 class="font-bold text-xl mb-10 text-sun">Blueprint</h3>
+                    <div class="space-y-8 relative">
+                        <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-leaf z-0"></div>
+                        <div class="flex items-center gap-4 relative z-10 step-indicator active" id="ind-1">
+                            <div class="w-8 h-8 rounded-full bg-sun text-forest flex items-center justify-center font-bold text-sm">1</div>
+                            <span class="font-medium opacity-100">The Vibe</span>
+                        </div>
+                        <div class="flex items-center gap-4 relative z-10 step-indicator" id="ind-2">
+                            <div class="w-8 h-8 rounded-full bg-leaf text-sand flex items-center justify-center font-bold text-sm">2</div>
+                            <span class="font-medium opacity-50">Who & When</span>
+                        </div>
+                        <div class="flex items-center gap-4 relative z-10 step-indicator" id="ind-3">
+                            <div class="w-8 h-8 rounded-full bg-leaf text-sand flex items-center justify-center font-bold text-sm">3</div>
+                            <span class="font-medium opacity-50">Luxury Level</span>
+                        </div>
+                        <div class="flex items-center gap-4 relative z-10 step-indicator" id="ind-4">
+                            <div class="w-8 h-8 rounded-full bg-leaf text-sand flex items-center justify-center font-bold text-sm">4</div>
+                            <span class="font-medium opacity-50">Summary</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-3/4 p-8 md:p-16 flex flex-col justify-between">
+                    <div id="wizard-form">
+                        
+                        <div class="step-content active" id="step-1">
+                            <h2 class="text-3xl font-black text-forest mb-2">What's the vibe of this trip?</h2>
+                            <p class="text-gray-500 mb-8">Select the one that fits your mood best.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="option-card p-6 border-2 border-gray-100 rounded-2xl cursor-pointer hover:border-clay transition-all" onclick="selectCard('vibe', 'Adventure', this)">
+                                    <i class="ph-fill ph-mountains text-4xl text-clay mb-3"></i>
+                                    <h4 class="font-bold text-lg">Adventure & Wild</h4>
+                                    <p class="text-sm text-gray-500">Hiking, trekking, and raw nature.</p>
+                                </div>
+                                <div class="option-card p-6 border-2 border-gray-100 rounded-2xl cursor-pointer hover:border-clay transition-all" onclick="selectCard('vibe', 'Relaxation', this)">
+                                    <i class="ph-fill ph-umbrella text-4xl text-clay mb-3"></i>
+                                    <h4 class="font-bold text-lg">Pure Relaxation</h4>
+                                    <p class="text-sm text-gray-500">Luxury resorts, beaches, and spas.</p>
+                                </div>
+                                <div class="option-card p-6 border-2 border-gray-100 rounded-2xl cursor-pointer hover:border-clay transition-all" onclick="selectCard('vibe', 'Cultural', this)">
+                                    <i class="ph-fill ph-mosque text-4xl text-clay mb-3"></i>
+                                    <h4 class="font-bold text-lg">Cultural Immersion</h4>
+                                    <p class="text-sm text-gray-500">History, food, and local life.</p>
+                                </div>
+                                <div class="option-card p-6 border-2 border-gray-100 rounded-2xl cursor-pointer hover:border-clay transition-all" onclick="selectCard('vibe', 'Spiritual', this)">
+                                    <i class="ph-fill ph-hands-praying text-4xl text-clay mb-3"></i>
+                                    <h4 class="font-bold text-lg">Spiritual Journey</h4>
+                                    <p class="text-sm text-gray-500">Hajj, Umrah, or peaceful retreats.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-content" id="step-2">
+                            <h2 class="text-3xl font-black text-forest mb-2">The Logistics</h2>
+                            <p class="text-gray-500 mb-8">Tell us about your squad and your timing.</p>
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block font-bold mb-2">Travelers</label>
+                                    <select id="data-travelers" class="w-full p-4 bg-sand border border-gray-200 rounded-xl outline-none focus:border-clay">
+                                        <option>Solo Traveler</option>
+                                        <option>Couple (Honeymoon)</option>
+                                        <option>Family with Kids</option>
+                                        <option>Group of Friends</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-2">When are you flying?</label>
+                                    <input type="month" id="data-date" class="w-full p-4 bg-sand border border-gray-200 rounded-xl outline-none focus:border-clay">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-content" id="step-3">
+                            <h2 class="text-3xl font-black text-forest mb-2">Comfort Preference</h2>
+                            <p class="text-gray-500 mb-8">How do you like to sleep and travel?</p>
+                            <div class="space-y-4">
+                                <label class="flex items-center gap-4 p-5 border-2 border-gray-100 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                                    <input type="radio" name="lux" value="Budget" class="w-6 h-6 accent-clay" onchange="saveLux('Budget')">
+                                    <div>
+                                        <h4 class="font-bold">Budget Savvy</h4>
+                                        <p class="text-sm text-gray-500">Clean 3-star hotels, public transport, local eats.</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-4 p-5 border-2 border-gray-100 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                                    <input type="radio" name="lux" value="Comfort" checked class="w-6 h-6 accent-clay" onchange="saveLux('Comfort')">
+                                    <div>
+                                        <h4 class="font-bold">Premium Comfort</h4>
+                                        <p class="text-sm text-gray-500">Hand-picked 4-star hotels, private cars, guided tours.</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-4 p-5 border-2 border-gray-100 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                                    <input type="radio" name="lux" value="Luxury" class="w-6 h-6 accent-clay" onchange="saveLux('Luxury')">
+                                    <div>
+                                        <h4 class="font-bold">Ultra Luxury</h4>
+                                        <p class="text-sm text-gray-500">5-star international brands, business class, VIP access.</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="step-content" id="step-4">
+                            <h2 class="text-3xl font-black text-forest mb-6">Your Journey Snapshot</h2>
+                            <div class="bg-sand p-6 rounded-2xl border-l-4 border-sun space-y-4 mb-8">
+                                <p class="flex justify-between"><span>Vibe:</span> <strong id="sum-vibe">Not Selected</strong></p>
+                                <p class="flex justify-between"><span>Travelers:</span> <strong id="sum-who">Solo</strong></p>
+                                <p class="flex justify-between"><span>Target Month:</span> <strong id="sum-date">Not Set</strong></p>
+                                <p class="flex justify-between"><span>Luxury:</span> <strong id="sum-lux">Comfort</strong></p>
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Your WhatsApp Number (BD)</label>
+                                <input type="tel" id="user-phone" placeholder="017XXXXXXXX" class="w-full p-4 border border-gray-200 rounded-xl mb-4">
+                                <button onclick="finishWizard()" class="w-full bg-clay text-sand py-4 rounded-xl font-black text-lg hover:bg-forest transition-colors">Request Final Quote</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="flex justify-between mt-10" id="wizard-nav">
+                        <button onclick="prevStep()" id="prevBtn" class="px-8 py-3 rounded-full font-bold text-gray-400 invisible">Back</button>
+                        <button onclick="nextStep()" id="nextBtn" class="bg-forest text-sand px-10 py-3 rounded-full font-bold hover:bg-leaf transition-all">Next</button>
+                    </div>
+
+                    <div id="success-state" class="hidden text-center py-20 animate-bounce">
+                        <i class="ph-fill ph-check-circle text-7xl text-green-500 mb-4"></i>
+                        <h2 class="text-3xl font-black">Request Received!</h2>
+                        <p class="text-gray-600 mt-2">Our team is already brainstorming your itinerary. We'll WhatsApp you shortly.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 md:px-16 lg:px-24 bg-gray-50">
+            <h2 class="text-3xl font-black text-center mb-12">Standard vs. JourneyCraft Custom</h2>
+            <div class="max-w-4xl mx-auto overflow-x-auto">
+                <table class="w-full text-left border-collapse bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <thead>
+                        <tr class="bg-forest text-sand">
+                            <th class="p-6">Feature</th>
+                            <th class="p-6">Standard Agency</th>
+                            <th class="p-6 text-sun">JourneyCraft Custom</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700">
+                        <tr class="border-b border-gray-100">
+                            <td class="p-6 font-bold">Hotels</td>
+                            <td class="p-6">Fixed (Usually budget)</td>
+                            <td class="p-6">You pick the brand & location</td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="p-6 font-bold">Pacing</td>
+                            <td class="p-6">Rushed (7 cities in 5 days)</td>
+                            <td class="p-6">Slow or fast—it's your call</td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="p-6 font-bold">Food</td>
+                            <td class="p-6">Set Menu (Boring)</td>
+                            <td class="p-6">Curated Halal/Gourmet maps</td>
+                        </tr>
+                        <tr>
+                            <td class="p-6 font-bold">Support</td>
+                            <td class="p-6">Office hours only</td>
+                            <td class="p-6">24/7 Personal WhatsApp Concierge</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 md:px-16 lg:px-24">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=600" class="rounded-[40px] shadow-2xl" alt="Custom Honeymoon">
+                </div>
+                <div class="md:w-1/2">
+                    <span class="text-clay font-bold tracking-widest uppercase text-sm mb-4 block">Case Study: The Ahmeds</span>
+                    <h2 class="text-4xl font-black mb-6">The "No-Passport" Luxury Escape</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">The Ahmed family wanted a 5-star experience but didn't want to deal with visas. We built a 4-day private helicopter tour of the Tea Gardens in Sylhet, staying at a private villa with a personal chef. Everything was coordinated via WhatsApp.</p>
+                    <div class="flex gap-4">
+                        <div class="bg-sand p-4 rounded-2xl border border-gray-200">
+                            <h4 class="font-bold text-forest">Result</h4>
+                            <p class="text-sm text-gray-500">100% Satisfaction</p>
+                        </div>
+                        <div class="bg-sand p-4 rounded-2xl border border-gray-200">
+                            <h4 class="font-bold text-forest">Timeframe</h4>
+                            <p class="text-sm text-gray-500">Planned in 48hrs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-6 md:px-16 lg:px-24 max-w-4xl mx-auto">
+            <h2 class="text-3xl font-black text-center mb-10">Common Questions</h2>
+            <div class="space-y-4">
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                    <h4 class="font-bold mb-2">Is a custom tour more expensive?</h4>
+                    <p class="text-gray-600 text-sm">Not necessarily! Custom means we spend your money where you care. If you want a 5-star hotel but happy to eat street food, we adjust the budget accordingly.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                    <h4 class="font-bold mb-2">How long does it take to get a plan?</h4>
+                    <p class="text-gray-600 text-sm">Once you submit this form, a dedicated travel designer will send you a first draft within 12-24 hours.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-forest text-sand pt-40 pb-10 px-6 md:px-16 lg:px-24 rounded-t-[50px]">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-leaf pb-12 mb-8 text-center md:text-left">
+                <div class="md:col-span-2"><h2 class="text-5xl font-black text-sun mb-4">JOURNEY.</h2></div>
+                <div><h4 class="font-bold mb-6 text-sun">LINKS</h4><ul class="space-y-3 opacity-60"><li>Home</li><li>Destinations</li></ul></div>
+                <div><h4 class="font-bold mb-6 text-sun">SOCIAL</h4><div class="flex justify-center md:justify-start gap-4 text-2xl"><i class="ph ph-facebook-logo"></i><i class="ph ph-whatsapp-logo"></i></div></div>
+            </div>
+            <p class="text-center text-sm opacity-40 mt-10">© 2026 JourneyCraft. Built for Bangladesh.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        let currentStep = 1;
+        let formData = { vibe: 'Adventure', who: 'Solo Traveler', date: '', lux: 'Comfort' };
+
+        function selectCard(type, val, el) {
+            formData[type] = val;
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function saveLux(val) { formData.lux = val; }
+
+        function updateSummary() {
+            document.getElementById('sum-vibe').innerText = formData.vibe;
+            document.getElementById('sum-who').innerText = document.getElementById('data-travelers').value;
+            document.getElementById('sum-date').innerText = document.getElementById('data-date').value || 'Not selected';
+            document.getElementById('sum-lux').innerText = formData.lux;
+        }
+
+        function nextStep() {
+            if(currentStep < 4) {
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                document.getElementById(`ind-${currentStep}`).querySelector('div').classList.replace('bg-sun', 'bg-leaf');
+                document.getElementById(`ind-${currentStep}`).querySelector('div').classList.add('text-sand');
+                
+                currentStep++;
+                
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                document.getElementById(`ind-${currentStep}`).querySelector('div').classList.replace('bg-leaf', 'bg-sun');
+                document.getElementById(`ind-${currentStep}`).querySelector('span').style.opacity = '1';
+                
+                if(currentStep === 4) {
+                    updateSummary();
+                    document.getElementById('nextBtn').classList.add('hidden');
+                }
+                document.getElementById('prevBtn').classList.remove('invisible');
+            }
+        }
+
+        function prevStep() {
+            if(currentStep > 1) {
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                document.getElementById(`ind-${currentStep}`).querySelector('div').classList.replace('bg-sun', 'bg-leaf');
+                
+                currentStep--;
+                
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                document.getElementById(`ind-${currentStep}`).querySelector('div').classList.replace('bg-leaf', 'bg-sun');
+                
+                if(currentStep === 1) document.getElementById('prevBtn').classList.add('invisible');
+                document.getElementById('nextBtn').classList.remove('hidden');
+            }
+        }
+
+        function finishWizard() {
+            const phone = document.getElementById('user-phone').value;
+            if(!phone) return alert("Please enter your WhatsApp number");
+            document.getElementById('wizard-form').classList.add('hidden');
+            document.getElementById('wizard-nav').classList.add('hidden');
+            document.getElementById('success-state').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

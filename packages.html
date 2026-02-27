@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curated Packages | JourneyCraft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        sand: '#fdfbf7',
+                        clay: '#c46a48',
+                        forest: '#1e3f32',
+                        leaf: '#2c5c48',
+                        sun: '#eab308'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fdfbf7; color: #1e3f32; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Custom Range Slider styling */
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 24px; width: 24px; border-radius: 50%; background: #eab308; cursor: pointer; margin-top: -10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #2c5c48; border-radius: 2px; }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen relative overflow-x-hidden">
+
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 md:top-0 md:bottom-0 md:h-screen w-[90%] md:w-24 bg-forest text-sand z-50 rounded-full md:rounded-none md:rounded-r-3xl flex md:flex-col items-center justify-between py-4 px-6 md:px-0 md:py-10 shadow-2xl transition-all duration-300">
+        <a href="index.html" class="font-black text-xl md:text-2xl tracking-tighter hidden md:block rotate-180" style="writing-mode: vertical-rl;">JOURNEY</a>
+        <a href="index.html" class="md:hidden font-black text-xl text-sun"><i class="ph-fill ph-paper-plane-tilt"></i></a>
+        
+        <div class="flex md:flex-col gap-6 md:gap-10 text-2xl">
+            <a href="index.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-house"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Home</span>
+            </a>
+            <a href="destinations.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-map-trifold"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Destinations</span>
+            </a>
+            <a href="packages.html" class="text-sun transition-colors group relative">
+                <i class="ph-fill ph-suitcase"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf text-sand px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Packages</span>
+            </a>
+            <a href="visa-processing.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-passport"></i>
+                <span class="absolute left-10 md:left-14 top-1/2 -translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Visa Info</span>
+            </a>
+            <a href="contact.html" class="hover:text-sun transition-colors group relative">
+                <i class="ph ph-phone-call"></i>
+                <span class="absolute bottom-10 md:left-14 md:top-1/2 md:-translate-y-1/2 bg-leaf px-3 py-1 rounded text-sm hidden group-hover:block md:whitespace-nowrap">Contact</span>
+            </a>
+        </div>
+
+        <button class="w-10 h-10 bg-sun text-forest rounded-full flex items-center justify-center font-bold hover:scale-110 transition-transform">
+            <i class="ph-fill ph-magnifying-glass"></i>
+        </button>
+    </nav>
+
+    <main class="flex-1 md:ml-24 pb-24 md:pb-0">
+
+        <header class="pt-20 pb-10 px-6 md:px-16 lg:px-24">
+            <div class="max-w-4xl">
+                <p class="text-clay font-bold text-lg mb-2 tracking-widest uppercase">Curated Journeys</p>
+                <h1 class="text-5xl md:text-7xl font-black leading-[1.1] text-forest mb-6">
+                    Zero stress. <br>
+                    <span class="text-clay italic font-serif">Maximum memories.</span>
+                </h1>
+                <p class="text-xl text-gray-600 border-l-4 border-sun pl-6">
+                    We have done the math, tested the beds, and tasted the food. Here are our completely pre-planned, hassle-free travel packages crafted specifically for Bangladeshi travelers.
+                </p>
+            </div>
+        </header>
+
+        <section class="px-6 md:px-16 lg:px-24 mb-16">
+            <div class="bg-forest text-sand rounded-[40px] p-8 md:p-12 flex flex-col md:flex-row items-center gap-10 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-64 h-64 bg-sun rounded-full opacity-10 blur-3xl"></div>
+                
+                <div class="md:w-1/2 relative z-10">
+                    <span class="bg-red-500 text-white px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest mb-4 inline-block animate-pulse">Flash Deal</span>
+                    <h2 class="text-4xl md:text-5xl font-black mb-4">4 Days in Darjeeling</h2>
+                    <p class="text-gray-300 mb-6 text-lg">Includes AC bus from Dhaka to Siliguri, Jeep transfer, 3-star heritage hotel, and daily breakfast. Valid for next 50 bookings only.</p>
+                    
+                    <div class="flex gap-4 mb-8 text-center" id="countdown">
+                        <div class="bg-leaf p-3 rounded-xl w-20"><span id="days" class="block text-3xl font-black text-sun">02</span><span class="text-xs">Days</span></div>
+                        <div class="bg-leaf p-3 rounded-xl w-20"><span id="hours" class="block text-3xl font-black text-sun">14</span><span class="text-xs">Hours</span></div>
+                        <div class="bg-leaf p-3 rounded-xl w-20"><span id="mins" class="block text-3xl font-black text-sun">45</span><span class="text-xs">Mins</span></div>
+                        <div class="bg-leaf p-3 rounded-xl w-20"><span id="secs" class="block text-3xl font-black text-sun">30</span><span class="text-xs">Secs</span></div>
+                    </div>
+
+                    <div class="flex items-center gap-6">
+                        <p class="text-3xl font-black text-sun">৳14,500 <span class="text-sm text-gray-400 line-through">৳18,000</span></p>
+                        <a href="contact.html" class="bg-sun text-forest px-8 py-3 rounded-full font-bold hover:scale-105 transition-transform">Claim Offer</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1626014903700-1c0102ce4141?q=80&w=800" class="rounded-3xl border-4 border-leaf/50 shadow-lg object-cover h-80 w-full" alt="Darjeeling">
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-gray-100 py-16 px-6 md:px-16 lg:px-24 mb-16 border-y border-gray-200">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-black mb-4">What's your budget per person?</h2>
+                <p class="text-gray-600 mb-8">Use the slider to find packages that fit your wallet. From student-friendly to extreme luxury.</p>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-sm">
+                    <div class="flex justify-between text-forest font-bold mb-4 text-xl">
+                        <span>৳ 10,000</span>
+                        <span id="budget-display" class="text-sun text-3xl font-black">৳ 50,000</span>
+                        <span>৳ 200,000+</span>
+                    </div>
+                    <input type="range" min="10000" max="200000" step="5000" value="50000" id="budget-slider" class="w-full" oninput="updateBudget()">
+                    <button onclick="filterByBudget()" class="mt-8 bg-forest text-sand px-10 py-4 rounded-full font-bold hover:bg-clay transition-colors">Show Matching Trips</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="px-6 md:px-16 lg:px-24 mb-20" id="package-grid">
+            <div class="flex justify-between items-end mb-10">
+                <h2 class="text-4xl font-black text-forest">Popular Packages</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="package-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-100 group" data-price="25000">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Sajek">
+                        <span class="absolute top-4 right-4 bg-sand text-forest px-3 py-1 rounded-full text-sm font-bold shadow-sm">3 Days / 2 Nights</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-2xl font-bold">Sajek Premium Retreat</h3>
+                            <i class="ph-fill ph-mountains text-clay text-2xl"></i>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-4">Dhaka - Khagrachari - Sajek. Includes AC bus, Chander Gari, and eco-resort stay.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-widest">Starting from</p>
+                                <p class="text-2xl font-black text-forest">৳ 12,500</p>
+                            </div>
+                            <a href="contact.html" class="w-12 h-12 rounded-full border-2 border-forest flex items-center justify-center text-forest hover:bg-forest hover:text-sand transition-colors"><i class="ph-bold ph-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="package-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-100 group" data-price="85000">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Bali">
+                        <span class="absolute top-4 right-4 bg-sand text-forest px-3 py-1 rounded-full text-sm font-bold shadow-sm">5 Days / 4 Nights</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-2xl font-bold">Bali Romantic Getaway</h3>
+                            <i class="ph-fill ph-heart text-clay text-2xl"></i>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-4">Ubud & Seminyak. Includes flights from Dhaka, private pool villa, and candlelight dinner.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-widest">Starting from</p>
+                                <p class="text-2xl font-black text-forest">৳ 85,000</p>
+                            </div>
+                            <a href="contact.html" class="w-12 h-12 rounded-full border-2 border-forest flex items-center justify-center text-forest hover:bg-forest hover:text-sand transition-colors"><i class="ph-bold ph-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="package-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-100 group" data-price="150000">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Umrah">
+                        <span class="absolute top-4 right-4 bg-sun text-forest px-3 py-1 rounded-full text-sm font-bold shadow-sm">14 Days / 13 Nights</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-2xl font-bold">Premium Umrah Package</h3>
+                            <i class="ph-fill ph-mosque text-clay text-2xl"></i>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-4">Makkah & Madinah. 5-star hotels, direct flights, visa, and guided Ziyarat included.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-widest">Starting from</p>
+                                <p class="text-2xl font-black text-forest">৳ 165,000</p>
+                            </div>
+                            <a href="hajj-umrah.html" class="w-12 h-12 rounded-full border-2 border-forest flex items-center justify-center text-forest hover:bg-forest hover:text-sand transition-colors"><i class="ph-bold ph-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="no-match-msg" class="hidden text-center py-10 bg-red-50 text-clay rounded-2xl mt-8 font-bold">
+                No standard packages under this budget. <a href="custom-tour.html" class="underline">Let's build a custom one!</a>
+            </div>
+        </section>
+
+        <section class="py-20 bg-forest text-sand pl-6 md:pl-16 lg:pl-24 overflow-hidden rounded-l-[50px] my-10 mr-4 md:mr-10">
+            <div class="pr-6 md:pr-16 lg:pr-24 mb-10 md:w-2/3">
+                <span class="text-sun font-bold uppercase tracking-widest text-sm mb-2 block">Transparency</span>
+                <h2 class="text-4xl md:text-5xl font-black mb-4">What does a trip actually look like?</h2>
+                <p class="text-gray-300">Swipe through a typical 4-Day itinerary for our best-selling Phuket (Thailand) package. We plan every detail so you don't have to.</p>
+            </div>
+
+            <div class="flex gap-6 overflow-x-auto hide-scroll pb-10 snap-x">
+                <div class="min-w-[300px] md:min-w-[350px] bg-leaf p-8 rounded-3xl snap-center relative">
+                    <div class="absolute -top-6 -left-6 w-16 h-16 bg-sun text-forest rounded-full flex items-center justify-center font-black text-2xl border-4 border-forest">D1</div>
+                    <h3 class="text-2xl font-bold mb-4 mt-2">Arrival & Chill</h3>
+                    <ul class="space-y-4 text-gray-200">
+                        <li class="flex gap-3"><i class="ph-fill ph-airplane-landing text-sun mt-1"></i> Land at Phuket Airport. Our driver waits with your nameboard.</li>
+                        <li class="flex gap-3"><i class="ph-fill ph-buildings text-sun mt-1"></i> Check-in to 4-star Patong Beach Hotel.</li>
+                        <li class="flex gap-3"><i class="ph-fill ph-fork-knife text-sun mt-1"></i> Evening free to explore Bangla Road street food.</li>
+                    </ul>
+                </div>
+                <div class="min-w-[300px] md:min-w-[350px] bg-leaf p-8 rounded-3xl snap-center relative">
+                    <div class="absolute -top-6 -left-6 w-16 h-16 bg-sand text-forest rounded-full flex items-center justify-center font-black text-2xl border-4 border-forest">D2</div>
+                    <h3 class="text-2xl font-bold mb-4 mt-2">Phi Phi Islands</h3>
+                    <ul class="space-y-4 text-gray-200">
+                        <li class="flex gap-3"><i class="ph-fill ph-boat text-sun mt-1"></i> Morning pickup for speedboat tour.</li>
+                        <li class="flex gap-3"><i class="ph-fill ph-goggles text-sun mt-1"></i> Snorkeling in crystal clear waters at Maya Bay.</li>
+                        <li class="flex gap-3"><i class="ph-fill ph-hamburger text-sun mt-1"></i> Buffet lunch included on the island.</li>
+                    </ul>
+                </div>
+                <div class="min-w-[300px] md:min-w-[350px] bg-leaf p-8 rounded-3xl snap-center relative">
+                    <div class="absolute -top-6 -left-6 w-16 h-16 bg-sand text-forest rounded-full flex items-center justify-center font-black text-2xl border-4 border-forest">D3</div>
+                    <h3 class="text-2xl font-bold mb-4 mt-2">Culture & Elephants</h3>
+                    <ul class="space-y-4 text-gray-200">
+                        <li class="flex gap-3"><i class="ph-fill ph-camera text-sun mt-1"></i> Visit the Big Buddha for panoramic views.</li>
+                        <li class="flex gap-3"><i class="ph-fill ph-paw-prints text-sun mt-1"></i> Ethical Elephant Sanctuary visit (bathing & feeding).</li>
+                        <li class="flex gap-3"><i class="ph-fill ph-moon-stars text-sun mt-1"></i> Phuket FantaSea cultural night show.</li>
+                    </ul>
+                </div>
+                <div class="min-w-[300px] md:min-w-[350px] bg-leaf p-8 rounded-3xl snap-center relative pr-8">
+                    <div class="absolute -top-6 -left-6 w-16 h-16 bg-clay text-sand rounded-full flex items-center justify-center font-black text-2xl border-4 border-forest">D4</div>
+                    <h3 class="text-2xl font-bold mb-4 mt-2">Shopping & Departure</h3>
+                    <ul class="space-y-4 text-gray-200">
+                        <li class="flex gap-3"><i class="ph-fill ph-shopping-bag text-sun mt-1"></i> Morning free for souvenir shopping at local markets.</li>
+                        <li class="flex gap-3"><i class="ph-fill ph-car text-sun mt-1"></i> Private transfer back to Phuket Airport.</li>
+                        <li class="flex gap-3"><i class="ph-fill ph-airplane-takeoff text-sun mt-1"></i> Safe flight back to Dhaka!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="px-6 md:px-16 lg:px-24 py-10 mb-10">
+            <h2 class="text-3xl font-black text-center mb-12">The JourneyCraft Guarantee</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 hover:-translate-y-2 transition-transform">
+                    <i class="ph-fill ph-ticket text-5xl text-clay mb-4"></i>
+                    <h4 class="font-bold text-lg">Flights Included</h4>
+                    <p class="text-xs text-gray-500 mt-2">No hidden airfare costs on intl packages.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 hover:-translate-y-2 transition-transform">
+                    <i class="ph-fill ph-bed text-5xl text-clay mb-4"></i>
+                    <h4 class="font-bold text-lg">Vetted Hotels</h4>
+                    <p class="text-xs text-gray-500 mt-2">We personally verify hygiene and safety.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 hover:-translate-y-2 transition-transform">
+                    <i class="ph-fill ph-car text-5xl text-clay mb-4"></i>
+                    <h4 class="font-bold text-lg">Private Transfers</h4>
+                    <p class="text-xs text-gray-500 mt-2">Airport pickups are always included.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 hover:-translate-y-2 transition-transform">
+                    <i class="ph-fill ph-whatsapp-logo text-5xl text-clay mb-4"></i>
+                    <h4 class="font-bold text-lg">24/7 Support</h4>
+                    <p class="text-xs text-gray-500 mt-2">A dedicated WhatsApp manager for your trip.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-sand px-6 md:px-16 lg:px-24 py-16 border-t border-gray-200">
+            <div class="max-w-4xl flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-black mb-4">Make it Extra Special</h2>
+                    <p class="text-gray-600 mb-6">Want to upgrade your package? We offer custom add-ons that you can select during your booking consultation.</p>
+                    <ul class="space-y-3 font-medium">
+                        <li class="flex items-center gap-3"><i class="ph-bold ph-plus text-sun"></i> Upgrade to Business Class Flights</li>
+                        <li class="flex items-center gap-3"><i class="ph-bold ph-plus text-sun"></i> Candlelight Dinner on the Beach</li>
+                        <li class="flex items-center gap-3"><i class="ph-bold ph-plus text-sun"></i> Professional Vacation Photographer</li>
+                        <li class="flex items-center gap-3"><i class="ph-bold ph-plus text-sun"></i> Halal Food specific arrangements</li>
+                    </ul>
+                </div>
+                <div class="md:w-1/2 w-full">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 relative">
+                        <div class="absolute -top-4 -right-4 bg-clay text-sand px-4 py-1 rounded-full text-sm font-bold rotate-12">Popular!</div>
+                        <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=400" class="w-full h-40 object-cover rounded-2xl mb-4" alt="Dinner">
+                        <h4 class="text-xl font-bold">Honeymoon Add-on Pack</h4>
+                        <p class="text-sm text-gray-500 mt-1">Bed decoration, welcome cake, and a private dinner setup. <br><span class="text-forest font-bold mt-2 block">+ ৳ 15,000 per couple</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="px-6 md:px-16 lg:px-24 py-10">
+            <div class="bg-leaf text-sand rounded-[40px] p-10 text-center relative overflow-hidden">
+                <i class="ph-fill ph-quotes text-6xl text-forest/50 absolute top-4 left-4"></i>
+                <p class="text-xl md:text-3xl font-medium italic max-w-3xl mx-auto relative z-10 leading-relaxed">
+                    "Booked the 5-Day Bali package for our anniversary. JourneyCraft handled the e-visas, the flights from Dhaka, and the hotel was exactly as shown in the pictures. Zero hassle. Will definitely book our next trip with them."
+                </p>
+                <div class="mt-8 relative z-10">
+                    <div class="w-16 h-16 bg-sun rounded-full mx-auto flex items-center justify-center text-forest font-black text-xl mb-2">MA</div>
+                    <p class="font-bold">Mahmud & Ayesha</p>
+                    <p class="text-sm text-gray-300">Traveled in December 2025</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-6 md:px-16 lg:px-24 max-w-4xl mx-auto">
+            <h2 class="text-3xl font-black text-center mb-10">Package FAQs</h2>
+            <div class="space-y-4">
+                <div class="border-b border-gray-200 pb-4">
+                    <h4 class="font-bold text-lg cursor-pointer flex justify-between hover:text-clay" onclick="document.getElementById('faq1').classList.toggle('hidden')">Are these group tours or private? <i class="ph ph-caret-down"></i></h4>
+                    <p id="faq1" class="text-gray-600 mt-2 hidden">Unless specifically mentioned as a "Group Tour" (like some of our Darjeeling packages), our packages are private. You travel only with your own family/friends.</p>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <h4 class="font-bold text-lg cursor-pointer flex justify-between hover:text-clay" onclick="document.getElementById('faq2').classList.toggle('hidden')">How do I pay from Bangladesh? <i class="ph ph-caret-down"></i></h4>
+                    <p id="faq2" class="text-gray-600 mt-2 hidden">We accept Bank Transfers (City Bank, BRAC, DBBL), Mobile Banking (bKash, Nagad), and all major Credit/Debit cards at our Banani office.</p>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <h4 class="font-bold text-lg cursor-pointer flex justify-between hover:text-clay" onclick="document.getElementById('faq3').classList.toggle('hidden')">What if my visa gets rejected? <i class="ph ph-caret-down"></i></h4>
+                    <p id="faq3" class="text-gray-600 mt-2 hidden">Our experts pre-screen your documents to ensure a 99% success rate. However, if a visa is rejected, we offer a refund policy on the main package cost (excluding non-refundable visa embassy fees and airline cancellation charges).</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="px-6 md:px-16 lg:px-24 mb-24 mt-10">
+            <div class="bg-clay p-10 md:p-16 rounded-[40px] text-center text-sand shadow-2xl">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">Didn't find the perfect fit?</h2>
+                <p class="mb-8 text-lg max-w-2xl mx-auto">These are just our best-sellers. We can customize any package, mix and match destinations, or build one entirely from scratch for you.</p>
+                <a href="custom-tour.html" class="inline-block bg-sand text-forest px-10 py-4 rounded-full font-black hover:scale-105 transition-transform">Build Your Own Package</a>
+            </div>
+        </section>
+
+        <footer class="bg-forest text-sand pt-40 pb-10 px-6 md:px-16 lg:px-24 rounded-t-[50px]">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-leaf pb-12 mb-8">
+                <div class="md:col-span-2">
+                    <h2 class="text-5xl md:text-7xl font-black text-sun mb-4">JOURNEY.</h2>
+                    <p class="text-gray-400 max-w-sm">Redefining travel experiences for Bangladeshis. Government approved. ATAB Member.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-xl mb-6 tracking-widest uppercase">Quick links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="about-us.html" class="hover:text-sun transition-colors">Our Story</a></li>
+                        <li><a href="destinations.html" class="hover:text-sun transition-colors">Destinations</a></li>
+                        <li><a href="packages.html" class="text-sun transition-colors">Holiday Packages</a></li>
+                        <li><a href="custom-tour.html" class="hover:text-sun transition-colors">Custom Tours</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-xl mb-6 tracking-widest uppercase">Reach out</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><i class="ph ph-map-pin mr-2 text-sun"></i> Banani, Dhaka, BD</li>
+                        <li><i class="ph ph-phone mr-2 text-sun"></i> +880 1234 567890</li>
+                        <li><i class="ph ph-envelope mr-2 text-sun"></i> hello@journeycraft.bd</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 JourneyCraft Travel Agency. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0 text-2xl">
+                    <a href="#" class="hover:text-sun transition-colors"><i class="ph-fill ph-facebook-logo"></i></a>
+                    <a href="#" class="hover:text-sun transition-colors"><i class="ph-fill ph-instagram-logo"></i></a>
+                    <a href="#" class="hover:text-sun transition-colors"><i class="ph-fill ph-whatsapp-logo"></i></a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // 1. Budget Slider Logic
+        function updateBudget() {
+            const val = document.getElementById('budget-slider').value;
+            // Format to Bangladeshi Taka with commas
+            document.getElementById('budget-display').innerText = '৳ ' + Number(val).toLocaleString('en-IN');
+        }
+
+        function filterByBudget() {
+            const maxBudget = parseInt(document.getElementById('budget-slider').value);
+            const cards = document.querySelectorAll('.package-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const price = parseInt(card.getAttribute('data-price'));
+                if (price <= maxBudget) {
+                    card.style.display = 'block';
+                    // small animation effect
+                    card.style.animation = 'none';
+                    card.offsetHeight; /* trigger reflow */
+                    card.style.animation = null; 
+                    card.classList.add('animate-[fadeIn_0.5s_ease-in-out]');
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            const noMatchMsg = document.getElementById('no-match-msg');
+            if (visibleCount === 0) {
+                noMatchMsg.classList.remove('hidden');
+            } else {
+                noMatchMsg.classList.add('hidden');
+            }
+            
+            // Scroll to grid
+            document.getElementById('package-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // 2. Countdown Timer Logic for Flash Deal
+        // Set date to 2 days from current load for demo purposes
+        let countDownDate = new Date().getTime() + (2 * 24 * 60 * 60 * 1000) + (14 * 60 * 60 * 1000);
+
+        let x = setInterval(function() {
+            let now = new Date().getTime();
+            let distance = countDownDate - now;
+
+            let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Format with leading zeros
+            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("mins").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("secs").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "<div class='text-red-500 font-bold text-xl'>OFFER EXPIRED</div>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
